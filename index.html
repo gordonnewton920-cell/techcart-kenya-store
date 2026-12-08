@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechCart Kenya — Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="TechCart Kenya dashboard">
+        <span class="brand-mark"><span></span></span>
+        <span><strong>TechCart</strong><small>KENYA</small></span>
+      </a>
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-view="overview"><span class="icon">⌂</span><span>Overview</span></button>
+        <button class="nav-item" data-view="products"><span class="icon">▦</span><span>Products</span><b id="productCount">48</b></button>
+        <button class="nav-item" data-view="orders"><span class="icon">▣</span><span>Orders</span><b class="alert">12</b></button>
+        <button class="nav-item" data-view="payments"><span class="icon">◫</span><span>Payments</span></button>
+        <button class="nav-item" data-view="suppliers"><span class="icon">◇</span><span>Suppliers</span></button>
+        <button class="nav-item" data-view="reports"><span class="icon">⌁</span><span>Reports</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-item"><span class="icon">⚙</span><span>Settings</span></button>
+        <div class="admin-user">
+          <div class="avatar">AO</div>
+          <div><strong>Alex Otieno</strong><small>Administrator</small></div>
+          <button class="dots" aria-label="Account menu">•••</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+        <div class="search-wrap">
+          <span>⌕</span>
+          <input id="globalSearch" type="search" placeholder="Search products, orders, customers..." />
+          <kbd>⌘ K</kbd>
+        </div>
+        <button class="icon-button" aria-label="Notifications">♢<i></i></button>
+      </header>
+
+      <section class="content" id="content">
+        <div class="page-heading">
+          <div><p class="eyebrow">MONDAY, 8 DECEMBER</p><h1>Good morning, Alex</h1></div>
+          <div class="heading-actions">
+            <button class="button secondary" id="exportButton">⇩ Export</button>
+            <button class="button primary" id="addProductButton">＋ Add product</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-label"><span>Revenue</span><span class="trend positive">↗ 12.8%</span></div><strong>KSh <span id="revenueValue">486,240</span></strong><small>vs. KSh 431,080 last month</small><div class="spark blue"></div></article>
+          <article class="stat-card"><div class="stat-label"><span>Orders</span><span class="trend positive">↗ 8.2%</span></div><strong id="ordersValue">284</strong><small>24 pending fulfilment</small><div class="spark cyan"></div></article>
+          <article class="stat-card"><div class="stat-label"><span>Products</span><span class="trend neutral">48 live</span></div><strong id="totalProductsValue">48</strong><small>7 low in stock</small><div class="spark navy"></div></article>
+          <article class="stat-card"><div class="stat-label"><span>Profit</span><span class="trend positive">↗ 16.4%</span></div><strong>KSh <span id="profitValue">112,680</span></strong><small>23.2% average margin</small><div class="spark green"></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel sales-panel">
+            <div class="panel-head"><div><p>Sales performance</p><h2>Monthly revenue</h2></div><select aria-label="Revenue period"><option>Last 6 months</option><option>This year</option></select></div>
+            <div class="chart-wrap">
+              <div class="chart-y"><span>KSh 800k</span><span>600k</span><span>400k</span><span>200k</span><span>0</span></div>
+              <div class="chart"><div class="gridline g1"></div><div class="gridline g2"></div><div class="gridline g3"></div><div class="gridline g4"></div>
+                <svg viewBox="0 0 700 220" preserveAspectRatio="none" role="img" aria-label="Monthly sales chart">
+                  <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2580ff" stop-opacity=".24"/><stop offset="100%" stop-color="#2580ff" stop-opacity="0"/></linearGradient></defs>
+                  <path class="area" d="M0 177 C55 165 65 145 116 151 S195 126 232 136 S307 88 350 103 S425 70 466 82 S536 54 580 63 S650 22 700 32 L700 220 L0 220 Z"/> 
+                  <path class="line" d="M0 177 C55 165 65 145 116 151 S195 126 232 136 S307 88 350 103 S425 70 466 82 S536 54 580 63 S650 22 700 32"/>
+                  <circle cx="466" cy="82" r="5"/><circle cx="580" cy="63" r="5"/><circle cx="700" cy="32" r="5"/>
+                </svg>
+                <div class="chart-tooltip"><small>November</small><strong>KSh 486,240</strong></div>
+                <div class="months"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel stock-panel">
+            <div class="panel-head"><div><p>Inventory</p><h2>Low stock</h2></div><button class="text-button" data-view="products">View all</button></div>
+            <div id="lowStockList" class="stock-list"></div>
+          </article>
+        </div>
+
+        <article class="panel recent-panel">
+          <div class="panel-head"><div><p>Latest activity</p><h2>Recent orders</h2></div><button class="text-button" data-view="orders">View all orders</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Products</th><th>Total</th><th>Payment</th><th>Status</th></tr></thead><tbody id="recentOrders"></tbody></table></div>
+        </article>
+      </section>
+    </main>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><p id="modalKicker">INVENTORY</p><h2 id="modalTitle">Add product</h2></div><button class="close-button" id="closeModal" aria-label="Close">×</button></div>
+      <form id="productForm">
+        <input type="hidden" id="productId" />
+        <div class="form-grid">
+          <label class="full">Product name<input id="productName" required placeholder="e.g. HP EliteBook 840 G8" /></label>
+          <label>SKU<input id="productSku" required placeholder="TC-LAP-001" /></label>
+          <label>Condition<select id="productCondition"><option>New</option><option>Refurbished</option></select></label>
+          <label>Purchase price<input id="purchasePrice" type="number" min="0" required placeholder="85000" /></label>
+          <label>Selling price<input id="sellingPrice" type="number" min="0" required placeholder="105000" /></label>
+          <label>Quantity<input id="productQuantity" type="number" min="0" required placeholder="8" /></label>
+          <label>Category<select id="productCategory"><option>Laptops</option><option>Phones</option><option>Accessories</option><option>Monitors</option></select></label>
+          <label class="full">Calculated profit<div class="profit-field"><strong id="profitPreview">KSh 0</strong><span>per unit</span></div></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="button secondary" id="cancelModal">Cancel</button><button type="submit" class="button primary">Save product</button></div>
+      </form>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

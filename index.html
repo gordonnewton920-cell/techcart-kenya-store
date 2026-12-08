@@ -1,115 +1,84 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TechCart Kenya — Admin</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#" aria-label="TechCart Kenya dashboard">
-        <span class="brand-mark"><span></span></span>
-        <span><strong>TechCart</strong><small>KENYA</small></span>
-      </a>
-      <nav class="nav" id="nav">
-        <button class="nav-item active" data-view="overview"><span class="icon">⌂</span><span>Overview</span></button>
-        <button class="nav-item" data-view="products"><span class="icon">▦</span><span>Products</span><b id="productCount">48</b></button>
-        <button class="nav-item" data-view="orders"><span class="icon">▣</span><span>Orders</span><b class="alert">12</b></button>
-        <button class="nav-item" data-view="payments"><span class="icon">◫</span><span>Payments</span></button>
-        <button class="nav-item" data-view="suppliers"><span class="icon">◇</span><span>Suppliers</span></button>
-        <button class="nav-item" data-view="reports"><span class="icon">⌁</span><span>Reports</span></button>
-      </nav>
-      <div class="sidebar-bottom">
-        <button class="nav-item"><span class="icon">⚙</span><span>Settings</span></button>
-        <div class="admin-user">
-          <div class="avatar">AO</div>
-          <div><strong>Alex Otieno</strong><small>Administrator</small></div>
-          <button class="dots" aria-label="Account menu">•••</button>
-        </div>
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechCart Kenya | Computers, Phones & Accessories</title>
+  <meta name="description" content="Shop new and refurbished electronics in Kisumu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement"><span>Free delivery in Kisumu for orders over KSh 50,000</span><a href="#products">Shop now →</a></div>
+  <header class="header">
+    <a class="brand" href="#"><span class="brand-mark"><span></span></span><span><strong>TechCart</strong><small>KENYA</small></span></a>
+    <nav class="nav"><a class="active" href="#products">Shop</a><a href="#categories">Categories</a><a href="#deals">Deals</a><a href="#about">About</a></nav>
+    <div class="header-actions"><button class="icon-button" id="searchToggle" aria-label="Search">⌕</button><button class="icon-button" id="accountButton" aria-label="Account">○</button><button class="cart-button" id="cartButton" aria-label="Shopping cart">Bag <b id="cartCount">0</b></button></div>
+  </header>
+  <div class="search-bar" id="searchBar"><span>⌕</span><input id="searchInput" type="search" placeholder="Search laptops, phones, accessories..."><button id="closeSearch">×</button></div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">TECH WITHOUT THE MARKUP</p>
+        <h1>Upgrade your <em>everyday.</em></h1>
+        <p>Trusted new and refurbished tech, backed by warranty and local support in Kisumu.</p>
+        <div class="hero-actions"><a class="button primary" href="#products">Shop electronics</a><a class="button light" href="#categories">Explore categories</a></div>
+        <div class="trust-row"><span><b>✓</b> 7-day returns</span><span><b>✓</b> Warranty included</span><span><b>✓</b> Kisumu support</span></div>
       </div>
-    </aside>
+      <div class="hero-media">
+        <div class="media-label"><small>FEATURED</small><strong>MacBook Air M2</strong><span>Refurbished · Grade A</span></div>
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1100&q=88" alt="Silver laptop on a desk">
+        <div class="price-badge"><small>FROM</small><strong>KSh 82,500</strong></div>
+      </div>
+    </section>
 
-    <main class="main">
-      <header class="topbar">
-        <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
-        <div class="search-wrap">
-          <span>⌕</span>
-          <input id="globalSearch" type="search" placeholder="Search products, orders, customers..." />
-          <kbd>⌘ K</kbd>
-        </div>
-        <button class="icon-button" aria-label="Notifications">♢<i></i></button>
-      </header>
+    <section class="categories" id="categories">
+      <div class="section-head"><div><p class="eyebrow">BROWSE BY CATEGORY</p><h2>Find your next device</h2></div><a href="#products">View all →</a></div>
+      <div class="category-grid">
+        <button class="category-card large" data-filter="Laptops"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=85" alt="Laptop"><span><strong>Laptops</strong><small>18 products</small></span></button>
+        <button class="category-card" data-filter="Phones"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85" alt="Phone"><span><strong>Phones</strong><small>24 products</small></span></button>
+        <button class="category-card" data-filter="Accessories"><img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=700&q=85" alt="Headphones"><span><strong>Accessories</strong><small>31 products</small></span></button>
+        <button class="category-card" data-filter="Monitors"><img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=700&q=85" alt="Monitor"><span><strong>Monitors</strong><small>12 products</small></span></button>
+      </div>
+    </section>
 
-      <section class="content" id="content">
-        <div class="page-heading">
-          <div><p class="eyebrow">MONDAY, 8 DECEMBER</p><h1>Good morning, Alex</h1></div>
-          <div class="heading-actions">
-            <button class="button secondary" id="exportButton">⇩ Export</button>
-            <button class="button primary" id="addProductButton">＋ Add product</button>
-          </div>
-        </div>
+    <section class="products-section" id="products">
+      <div class="section-head"><div><p class="eyebrow">CURATED FOR YOU</p><h2>Popular this week</h2></div><div class="filters"><button class="active" data-filter="All">All</button><button data-filter="New">New</button><button data-filter="Refurbished">Refurbished</button></div></div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
 
-        <div class="stats-grid">
-          <article class="stat-card"><div class="stat-label"><span>Revenue</span><span class="trend positive">↗ 12.8%</span></div><strong>KSh <span id="revenueValue">486,240</span></strong><small>vs. KSh 431,080 last month</small><div class="spark blue"></div></article>
-          <article class="stat-card"><div class="stat-label"><span>Orders</span><span class="trend positive">↗ 8.2%</span></div><strong id="ordersValue">284</strong><small>24 pending fulfilment</small><div class="spark cyan"></div></article>
-          <article class="stat-card"><div class="stat-label"><span>Products</span><span class="trend neutral">48 live</span></div><strong id="totalProductsValue">48</strong><small>7 low in stock</small><div class="spark navy"></div></article>
-          <article class="stat-card"><div class="stat-label"><span>Profit</span><span class="trend positive">↗ 16.4%</span></div><strong>KSh <span id="profitValue">112,680</span></strong><small>23.2% average margin</small><div class="spark green"></div></article>
-        </div>
+    <section class="service-strip" id="about">
+      <article><span>▱</span><div><strong>Fast Kisumu delivery</strong><small>Same-day within the CBD</small></div></article>
+      <article><span>◇</span><div><strong>Secure payments</strong><small>M-PESA or cash on delivery</small></div></article>
+      <article><span>♢</span><div><strong>Local warranty</strong><small>Support close to home</small></div></article>
+    </section>
+  </main>
 
-        <div class="dashboard-grid">
-          <article class="panel sales-panel">
-            <div class="panel-head"><div><p>Sales performance</p><h2>Monthly revenue</h2></div><select aria-label="Revenue period"><option>Last 6 months</option><option>This year</option></select></div>
-            <div class="chart-wrap">
-              <div class="chart-y"><span>KSh 800k</span><span>600k</span><span>400k</span><span>200k</span><span>0</span></div>
-              <div class="chart"><div class="gridline g1"></div><div class="gridline g2"></div><div class="gridline g3"></div><div class="gridline g4"></div>
-                <svg viewBox="0 0 700 220" preserveAspectRatio="none" role="img" aria-label="Monthly sales chart">
-                  <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2580ff" stop-opacity=".24"/><stop offset="100%" stop-color="#2580ff" stop-opacity="0"/></linearGradient></defs>
-                  <path class="area" d="M0 177 C55 165 65 145 116 151 S195 126 232 136 S307 88 350 103 S425 70 466 82 S536 54 580 63 S650 22 700 32 L700 220 L0 220 Z"/> 
-                  <path class="line" d="M0 177 C55 165 65 145 116 151 S195 126 232 136 S307 88 350 103 S425 70 466 82 S536 54 580 63 S650 22 700 32"/>
-                  <circle cx="466" cy="82" r="5"/><circle cx="580" cy="63" r="5"/><circle cx="700" cy="32" r="5"/>
-                </svg>
-                <div class="chart-tooltip"><small>November</small><strong>KSh 486,240</strong></div>
-                <div class="months"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
-              </div>
-            </div>
-          </article>
+  <footer><a class="brand" href="#"><span class="brand-mark"><span></span></span><span><strong>TechCart</strong><small>KENYA</small></span></a><p>Smart electronics. Honest prices. Kisumu, Kenya.</p><div><a href="#">Instagram</a><a href="#">WhatsApp</a><a href="#">Privacy</a></div></footer>
 
-          <article class="panel stock-panel">
-            <div class="panel-head"><div><p>Inventory</p><h2>Low stock</h2></div><button class="text-button" data-view="products">View all</button></div>
-            <div id="lowStockList" class="stock-list"></div>
-          </article>
-        </div>
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head"><div><p>YOUR CART</p><h2>Shopping bag</h2></div><button id="closeCart" aria-label="Close cart">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer"><div class="subtotal"><span>Subtotal</span><strong id="cartTotal">KSh 0</strong></div><small>Delivery and payment method calculated at checkout.</small><button class="checkout-button" id="checkoutButton">Proceed to checkout</button></div>
+  </aside>
 
-        <article class="panel recent-panel">
-          <div class="panel-head"><div><p>Latest activity</p><h2>Recent orders</h2></div><button class="text-button" data-view="orders">View all orders</button></div>
-          <div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Products</th><th>Total</th><th>Payment</th><th>Status</th></tr></thead><tbody id="recentOrders"></tbody></table></div>
-        </article>
-      </section>
-    </main>
+  <div class="modal-overlay" id="modalOverlay"></div>
+  <section class="checkout-modal" id="checkoutModal" aria-label="Checkout">
+    <div class="drawer-head"><div><p>SECURE CHECKOUT</p><h2>Complete your order</h2></div><button id="closeCheckout" aria-label="Close checkout">×</button></div>
+    <form id="checkoutForm" class="checkout-form">
+      <div class="checkout-grid">
+        <label>Full name<input required name="name" placeholder="Your name"></label>
+        <label>Phone number<input required name="phone" type="tel" placeholder="0712 345 678"></label>
+        <label class="full">Delivery area<select name="area"><option>Kisumu CBD</option><option>Milimani</option><option>Mamboleo</option><option>Nyamasaria</option><option>Customer collection — Kisumu store</option></select></label>
+        <fieldset class="full"><legend>Payment method</legend><label class="payment-option"><input type="radio" name="payment" value="M-PESA" checked><span><b>M-PESA</b><small>Pay securely with your phone</small></span></label><label class="payment-option"><input type="radio" name="payment" value="COD"><span><b>Cash on delivery</b><small>Pay when you receive your order</small></span></label></fieldset>
+      </div>
+      <button class="checkout-button" type="submit">Place order · <span id="checkoutTotal">KSh 0</span></button>
+    </form>
+  </section>
 
-    <div class="overlay" id="overlay"></div>
-    <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-head"><div><p id="modalKicker">INVENTORY</p><h2 id="modalTitle">Add product</h2></div><button class="close-button" id="closeModal" aria-label="Close">×</button></div>
-      <form id="productForm">
-        <input type="hidden" id="productId" />
-        <div class="form-grid">
-          <label class="full">Product name<input id="productName" required placeholder="e.g. HP EliteBook 840 G8" /></label>
-          <label>SKU<input id="productSku" required placeholder="TC-LAP-001" /></label>
-          <label>Condition<select id="productCondition"><option>New</option><option>Refurbished</option></select></label>
-          <label>Purchase price<input id="purchasePrice" type="number" min="0" required placeholder="85000" /></label>
-          <label>Selling price<input id="sellingPrice" type="number" min="0" required placeholder="105000" /></label>
-          <label>Quantity<input id="productQuantity" type="number" min="0" required placeholder="8" /></label>
-          <label>Category<select id="productCategory"><option>Laptops</option><option>Phones</option><option>Accessories</option><option>Monitors</option></select></label>
-          <label class="full">Calculated profit<div class="profit-field"><strong id="profitPreview">KSh 0</strong><span>per unit</span></div></label>
-        </div>
-        <div class="modal-actions"><button type="button" class="button secondary" id="cancelModal">Cancel</button><button type="submit" class="button primary">Save product</button></div>
-      </form>
-    </div>
-
-    <script src="app.js"></script>
-  </body>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
 </html>
